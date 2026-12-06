@@ -59,17 +59,5 @@ Jenkins CI/CD Pipeline
                 )
             }
         }
-
-    }
-
-    post {
-        always {
-            dir('selenium-project') {
-                junit allowEmptyResults: true,
-                      testResults: 'reports/results.xml'
-
-                
-            }
-        }
     }
 }
