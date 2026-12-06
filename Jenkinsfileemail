@@ -37,7 +37,7 @@ pipeline {
 
         stage('Email Notification') {
             steps {
-                emailtext(
+                emailext(
                     to: 'sayedrazi121618@gmail.com',
                     subject: "Selenium Test Results: ${currentBuild.currentResult} - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                     body: """
