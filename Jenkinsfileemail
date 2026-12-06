@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -24,14 +23,43 @@ pipeline {
         stage('Run Selenium Tests') {
             steps {
                 dir('selenium-project') {
-                    sh '''
-                        . selenium-env/bin/activate
-                        mkdir -p reports
-                        pytest -v --junitxml=reports/results.xml test-suite/
-                    '''
+                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                        sh '''
+                            . selenium-env/bin/activate
+                            mkdir -p reports
+                            pytest -v --junitxml=reports/results.xml test-suite/
+                        '''
+                    }
+                    junit allowEmptyResults: true, testResults: 'reports/results.xml'
                 }
             }
         }
+
+        stage('Email Notification') {
+            steps {
+                emailext(
+                    to: 'sayedrazi121618@gmail.com',
+                    subject: "Selenium Test Results: ${currentBuild.currentResult} - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                    body: """
+Hello QA Team,
+
+The Selenium test execution has completed.
+
+Build Status: ${currentBuild.currentResult}
+Project: ${env.JOB_NAME}
+Build Number: ${env.BUILD_NUMBER}
+
+Please visit the following link to view the build details and test results:
+
+${env.BUILD_URL}
+
+Regards,
+Jenkins CI/CD Pipeline
+"""
+                )
+            }
+        }
+
     }
 
     post {
