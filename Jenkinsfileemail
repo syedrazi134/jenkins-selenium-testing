@@ -37,7 +37,7 @@ pipeline {
 
         stage('Email Notification') {
             steps {
-                emailext(
+                emailtext(
                     to: 'sayedrazi121618@gmail.com',
                     subject: "Selenium Test Results: ${currentBuild.currentResult} - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                     body: """
@@ -68,26 +68,7 @@ Jenkins CI/CD Pipeline
                 junit allowEmptyResults: true,
                       testResults: 'reports/results.xml'
 
-                emailext(
-                    to: 'sayedrazi121618@gmail.com',
-                    subject: "Selenium Test Results: ${currentBuild.currentResult} - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                    body: """
-Hello QA Team,
-
-The Selenium test execution has completed.
-
-Build Status: ${currentBuild.currentResult}
-Project: ${env.JOB_NAME}
-Build Number: ${env.BUILD_NUMBER}
-
-Please visit the following link to view the build details and test results:
-
-${env.BUILD_URL}
-
-Regards,
-Jenkins CI/CD Pipeline
-"""
-                )
+                
             }
         }
     }
